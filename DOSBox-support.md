@@ -2,6 +2,13 @@
 
 GameHub does support DOSBox.
 
+##### Table of Contents  
+- [Install](#install)  
+- [Add a DOSBox Game to GameHub](#add-a-dosbox-game-to-gamehub)  
+  - [Add the game to the List](#add-the-game-to-the-list)
+  - [Enable DOSBox on it](#enable-dosbox-on-it)
+  - [Add a config file to the DOSBox Game](#add-a-config-file-to-the-dosbox-game)
+
 # Install
 
 To use the DOSBox on your GameHub make sure that you have the DOSBox installed on your linux distribution.
