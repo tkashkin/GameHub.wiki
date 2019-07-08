@@ -7,7 +7,11 @@ GameHub does support DOSBox.
 - [Add a DOSBox Game to GameHub](#add-a-dosbox-game-to-gamehub)  
   - [Add the game to the List](#add-the-game-to-the-list)
   - [Enable DOSBox on it](#enable-dosbox-on-it)
-  - [Add a config file to the DOSBox Game](#add-a-config-file-to-the-dosbox-game)
+- [Troubleshooting](#Troubleshooting)
+  - [DOSBox not properly installed](#dosbox-not-properly-installed)
+  - [Old GOG Installers](#old-gog-installers)
+  - [.conf not properly configured](#conf-not-properly-configured)
+  - [No .conf file](#no-conf-file)
 
 # Install
 
@@ -33,9 +37,9 @@ Click on the top right "**+**" button:
 
 > **Name**: This name will be displayed on GameHub, choose whatever name you want
 
-> **Executable**: Choose any file on your DOSBox game folder
+> **Executable**: Choose the game's executable file
 
-> **Arguments**: left it empty
+> **Arguments**: Left it empty
 
 > **Directory**: Don't worry, it will be filled after you choose a file on executable field
 
@@ -51,16 +55,39 @@ Once added, go to game properties (right click on the game > Properties):
 
 That's it, you are ready to play.
 
-**Note**: if DOSBox do not shows on the Compatibility layer, make sure DOSBox is properly installed and inside `$PATH` and also the game directory must contain the `.conf` file, if not, see **Add a config file to the DOSBox game**.
+**Note**: if DOSBox is not listed on Compatibility layer, make sure DOSBox is properly installed on your system and inside `$PATH`, see **Troubleshooting** for more details.
 
-## Add a config file to the DOSBox Game
-Most of games packed with DOSBox already have the DOSBox config file, if the DOSBox is already on the Compatibility layer list you can skip this.
+# Troubleshooting
+## DOSBox not properly installed
 
-GameHub does require a `.conf` file in the game directory, but if you want to add a pure DOS game to the GameHub you need to create a `.conf` yourself:
+DOSBox is executed by `dosbox` command, it must be on `$PATH` to be detected.
+
+## Old GOG Installers
+Some old DOSBox game installers from GOG (maybe not limited to GOG) had a different way to call files inside it's `.conf`.
+
+> The old installers call files from the same directory of it's .conf file: `.`.
+
+> The new installer otherwise call files from the DOSBOX folder: `..`.
+
+GameHub detects when the DOSBOX directory exists and start to use it as game directory to work with the new installers.
+
+To make the old versions working just rename the `DOSBOX` folder to something else or just delete it.
+
+## .conf not properly configured 
+Most of games packed with DOSBox already have the DOSBox `.conf` file, if it exists, GameHub will launch the game with this file.
+
+If the `.conf` file is not properly configured the game will probably fail to start, In this case take a look in the file itself, specially on `[autoexec]` section where the commands to be executed will be listed.
+
+For more details on dosbox commands please access the DOSBox wiki:
+- https://www.dosbox.com/wiki/Commands
+
+## No .conf file
+
+GameHub doesn't require a `.conf`, but if you need to execute specific commands maybe you want to create a `.conf` yourself:
 
 ### Create the file:
 
-Open the terminal, go to the DOS game directory and run dosbox:
+Open the terminal, go to the game directory and run dosbox:
 
 $ `dosbox`
 
@@ -69,7 +96,7 @@ On dosbox run the following command:
 Z:\\> `config -wc dosbox.conf`
 
 ### Configure the conf file:
-Open the `dosbox.conf` file with your preferred text editor.
+Open `dosbox.conf` file with a text editor.
 
 The last lines will look like this:
 ```
@@ -80,9 +107,10 @@ The last lines will look like this:
 
 After these lines is important to add the mount points and the file to be executed.
 
-The game Pizza Tycoon would have these lines:
+The game Pizza Tycoon would have the following lines:
 ```
 MOUNT C "."
 C:
-PT.EXE
+CALL PIZZA.BAT
+EXIT
 ```
