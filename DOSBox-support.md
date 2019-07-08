@@ -8,7 +8,7 @@ GameHub does support DOSBox.
   - [Add the game to the List](#add-the-game-to-the-list)
   - [Enable DOSBox on it](#enable-dosbox-on-it)
 - [Troubleshooting](#Troubleshooting)
-  - [DOSBox not properly installed](#dosbox-not-properly-installed)
+  - [DOSBox not detected](#dosbox-not-detected)
   - [Old GOG Installers](#old-gog-installers)
   - [.conf not properly configured](#conf-not-properly-configured)
   - [No .conf file](#no-conf-file)
@@ -30,6 +30,15 @@ If not, here is the command to install it on Ubuntu or Arch Linux:
 # Add a DOSBox Game to GameHub
 
 ## Add the game to the List
+### Install the game through the store
+If the game that you want is already on your game list, just right click > Install.
+
+![image](https://user-images.githubusercontent.com/11244067/60779203-2a230e80-a110-11e9-8097-9192faa1defc.png)
+
+If not, see **Add the game manually**.
+
+### Add the game manually
+You can add the game manually:
 
 Click on the top right "**+**" button:
 
@@ -55,10 +64,11 @@ Once added, go to game properties (right click on the game > Properties):
 
 That's it, you are ready to play.
 
-**Note**: if DOSBox is not listed on Compatibility layer, make sure DOSBox is properly installed on your system and inside `$PATH`, see **Troubleshooting** for more details.
+**Note**: if DOSBox is not listed on Compatibility layer, see **Troubleshooting** for more details.
 
 # Troubleshooting
-## DOSBox not properly installed
+## DOSBox not detected
+Make sure DOSBox is properly installed on your system.
 
 DOSBox is executed by `dosbox` command, it must be on `$PATH` to be detected.
 
