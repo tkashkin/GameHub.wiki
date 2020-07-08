@@ -1,13 +1,15 @@
-Tweaks are various settings (like loaders and launch options) that can improve performance, compatibility or add new features. Tweaks are defined with JSON files in the `tweaks/` folder in GameHub's config directory.
+Tweaks, similar to loaders and launch options, are settings that can improve performance, compatibility, or can add new features.
+
+Tweaks are defined with JSON (`.json`) files under the `tweaks/` directory in GameHub's configuration directory, e.g. `$HOME/.config/com.github.tkashkin.gamehub/tweaks`.
 
 # Included tweaks
 The following bullets are tweaks that are included in GameHub:
-* [Ferall GameMode](https://github.com/FeralInteractive/gamemode) — apply temporary optimizations to the game process and OS
+* [Feral GameMode](https://github.com/FeralInteractive/gamemode) — apply temporary optimizations to the game process and OS
 * [Radeon ACO Vulkan Compiler](https://steamcommunity.com/games/221410/announcements/detail/1602634609636894200) — use a hardware-based shader compiler on AMD GPUs, improves loading times with DXVK and native Vulkan games
 * Wine/Proton specific tweaks — used to improve compatibility with some Windows games
 
 # Additional tweaks
-The following tweaks are additional tweaks done by the community. The JSON files will be located under the `tweaks/` directory. Everything between *and* including `{` and `}` will have to be pasted in the JSON files.
+The following tweaks are additional tweaks done by the community. The JSON files will be located under the `tweaks/` directory. Everything between *and* including "`{`" and "`}`" will have to be pasted in the JSON files.
 
 ## [vkBasalt](https://github.com/DadSchoorse/vkBasalt)
 Original issue: https://github.com/tkashkin/GameHub/issues/380
