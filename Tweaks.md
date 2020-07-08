@@ -1,8 +1,10 @@
 Tweaks are various settings (like loaders and launch options) that can improve performance, compatibility or add new features. Tweaks are defined with JSON files in the `tweaks/` folder in GameHub's config directory.
+
 # Available tweaks
 * Feral GameMode - apply temporary optimizations to the game process and OS
 * Radeon ACO Vulkan Compiler - use a hardware-based shader compiler on AMD GPUs, improves loading times with DXVK and native Vulkan games
 * Wine/Proton specific tweaks - used to improve compatibility with some Windows games
+
 # Syntax
 * `id` - the tweak's internal name, must be unique
 * `name` - display name
