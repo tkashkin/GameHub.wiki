@@ -8,7 +8,7 @@ To do so, follow the instructions below:
 
 1. Open GameHub, press on the Vertical ellipsis menu at the top right (**`⋮`**), and navigate to `Steam`;
 2. In "Installation directory", change the directory path to `/home/${USER}/.var/app/com.valvesoftware.Steam/.steam`, where `${USER}` is your current user;
-3. Run the following command:
+3. Open a terminal and run the following command:
 
 ```bash
 ln -s ~/.var/app/com.valvesoftware.Steam/.local/share/Steam ~/.local/share/Steam
