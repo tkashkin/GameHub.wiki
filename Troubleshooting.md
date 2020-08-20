@@ -1,8 +1,12 @@
 # Using Steam Flatpak with GameHub
 
-Changing the "Installation directory" in `Preferences > Steam` to `~/.var/app/com.valvesoftware.Steam/.steam`, symbolically linking from `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` to `~/.local/share/Steam`, and then relaunching GameHub will resolve this issue. To do so, follow the instructions below:
+Currently, GameHub only searches for Steam's default configuration directory: `~/.local/share/Steam`, but not Steam Flatpak's configuration directory: `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`.
 
-1. In GameHub, navigate to `Preferences > Steam`;
+The current workaround found is by changing the Installation directory and symlinking `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` to `~/.local/share/Steam`.
+
+To do so, follow the instructions below:
+
+1. Open GameHub, press on the Vertical ellipsis menu at the top right (**`⋮`**), and navigate to `Steam`;
 2. In "Installation directory", change the directory path to `/home/${USER}/.var/app/com.valvesoftware.Steam/.steam`, where `${USER}` is your current user;
 3. Run the following command:
 
@@ -10,4 +14,7 @@ Changing the "Installation directory" in `Preferences > Steam` to `~/.var/app/co
 ln -s ~/.var/app/com.valvesoftware.Steam/.local/share/Steam ~/.local/share/Steam
 ```
 
+The command will symlink `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` to `~/.local/share/Steam`, where GameHub searches for Steam's configuration directory.
+
 4. Relaunch GameHub.
+5. Profit.
