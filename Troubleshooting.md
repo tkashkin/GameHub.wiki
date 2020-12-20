@@ -1,4 +1,4 @@
-# Using Steam Flatpak with GameHub
+# Using Steam flatpak with GameHub
 
 Currently, GameHub only searches for Steam's default configuration directory: `~/.local/share/Steam`, but not Steam Flatpak's configuration directory: `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`.
 
@@ -17,4 +17,3 @@ ln -s ~/.var/app/com.valvesoftware.Steam/.local/share/Steam ~/.local/share/Steam
 The command will symlink `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` to `~/.local/share/Steam`, where GameHub searches for Steam's configuration directory.
 
 4. Relaunch GameHub.
-5. Profit.
